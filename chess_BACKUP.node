@@ -1,0 +1,1856 @@
+name: root!
+position: [0, 0]
+scale: [1, 1]
+rotation_degrees: 0
+z: 0
+relative_z: true
+modulate: [255, 255, 255, 255]
+self_modulate: [255, 255, 255, 255]
+inherits_transform: true
+visible: true
+lua: res/scripts/root.lua
+children:
+  - name: chess_table
+    position: [320, 130]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    children:
+      - name: piece!
+        position: [48, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 108
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [80, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 148
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [112, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 168
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [144, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 188
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [176, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 148
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [208, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 108
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [240, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 128
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [16, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [48, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [80, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [112, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [144, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [176, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [208, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [240, 48]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 208
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [16, 16]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 128
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [80, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 147
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [112, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 167
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [144, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 187
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [176, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 147
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [208, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 107
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [240, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 127
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [16, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [48, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [80, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [112, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [144, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [176, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [208, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [240, 208]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 207
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [16, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 127
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+      - name: piece!
+        position: [48, 240]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        lua: res/scripts/piece.lua
+        children:
+          - name: piece child! (sprite)
+            position: [0, 0]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              Sprite:
+                texture: res/chess.png
+                h_frames: 20
+                v_frames: 15
+                frame_index: 107
+                centralized: true
+                region: [0, 0, 640, 480]
+        components:
+          PatchRect:
+            rect_pos: [-16, -16]
+            rect_size: [32, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [0, 0, 0, 0]
+    components:
+      Sprite:
+        texture: res/chess.png
+        h_frames: 1
+        v_frames: 1
+        frame_index: 0
+        centralized: false
+        region: [320, 160, 576, 416]
+  - name: opponent_timer
+    position: [408, 83]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    lua: res/scripts/timer.lua
+    children:
+      - name: 13
+        position: [0, 0]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 1
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          LabelRect:
+            rect_pos: [0, 0]
+            rect_size: [88, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            text: ""
+            font_size: 12
+            line_gap: 2
+            align_flags: "\x12"
+            editable: true
+            font: res/fonts/Mono10_v0.95/Mono10 Regular.ttf
+    components:
+      PatchRect:
+        rect_pos: [0, 0]
+        rect_size: [88, 32]
+        starts_on_viewport: false
+        ignore_mouse: true
+        use_scene_node_transform: true
+        anchored_borders:
+          - 0
+          - 0
+          - 0
+          - 0
+        texture: res/chess.png
+        margins:
+          - 4
+          - 4
+          - 4
+          - 4
+        draw_center: true
+        region: [256, 352, 288, 384]
+  - name: player_timer
+    position: [408, 401]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    lua: res/scripts/timer.lua
+    children:
+      - name: 18
+        position: [0, 0]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 1
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          LabelRect:
+            rect_pos: [0, 0]
+            rect_size: [88, 32]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: true
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            text: ""
+            font_size: 12
+            line_gap: 2
+            align_flags: "\x12"
+            editable: true
+            font: res/fonts/Mono10_v0.95/Mono10 Regular.ttf
+    components:
+      PatchRect:
+        rect_pos: [0, 0]
+        rect_size: [88, 32]
+        starts_on_viewport: false
+        ignore_mouse: true
+        use_scene_node_transform: true
+        anchored_borders:
+          - 0
+          - 0
+          - 0
+          - 0
+        texture: res/chess.png
+        margins:
+          - 4
+          - 4
+          - 4
+          - 4
+        draw_center: true
+        region: [256, 352, 288, 384]
+  - name: game_options
+    position: [318, 448]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      PatchRect:
+        rect_pos: [0, 0]
+        rect_size: [257, 31]
+        starts_on_viewport: false
+        ignore_mouse: true
+        use_scene_node_transform: true
+        anchored_borders:
+          - 0
+          - 0
+          - 0
+          - 0
+        texture: res/chess.png
+        margins:
+          - 4
+          - 4
+          - 4
+          - 4
+        draw_center: true
+        region: [256, 352, 288, 384]
+  - name: chat
+    position: [0, 96]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    lua: res/scripts/chat.lua
+    children:
+      - name: 25
+        position: [0, 0]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          LabelRect:
+            rect_pos: [8, 375]
+            rect_size: [208, 0]
+            starts_on_viewport: false
+            ignore_mouse: false
+            use_scene_node_transform: false
+            anchored_borders:
+              - 0
+              - 1
+              - 2
+              - 4
+            text: ""
+            font_size: 9
+            line_gap: 5
+            align_flags: "\t"
+            editable: true
+            font: res/fonts/Mono10_v0.95/Mono10 Regular.ttf
+    components:
+      PatchRect:
+        rect_pos: [0, 0]
+        rect_size: [224, 383]
+        starts_on_viewport: false
+        ignore_mouse: true
+        use_scene_node_transform: true
+        anchored_borders:
+          - 0
+          - 0
+          - 0
+          - 0
+        texture: res/chess.png
+        margins:
+          - 4
+          - 4
+          - 4
+          - 4
+        draw_center: true
+        region: [256, 352, 288, 384]
+  - name: upbar
+    position: [0, 0]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      PatchRect:
+        rect_pos: [0, 0]
+        rect_size: [639, 32]
+        starts_on_viewport: false
+        ignore_mouse: true
+        use_scene_node_transform: true
+        anchored_borders:
+          - 0
+          - 0
+          - 0
+          - 0
+        texture: res/chess.png
+        margins:
+          - 4
+          - 4
+          - 4
+          - 4
+        draw_center: true
+        region: [256, 352, 288, 384]
+  - name: 30
+    position: [320, 240]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      Camera:
+        zoom: [1, 1]
+        left_limit: -999999
+        right_limit: 999999
+        top_limit: 999999
+        bottom_limit: -999999

@@ -1,0 +1,470 @@
+name: root!
+position: [0, 0]
+scale: [1, 1]
+rotation_degrees: 0
+z: 0
+relative_z: true
+modulate: [255, 255, 255, 255]
+self_modulate: [255, 255, 255, 255]
+inherits_transform: true
+visible: true
+lua: res/scripts/root.lua
+children:
+  - name: Camera
+    position: [320, 240]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      Camera:
+        zoom: [1, 1]
+        left_limit: -999999
+        right_limit: 999999
+        top_limit: 999999
+        bottom_limit: -999999
+  - name: menu_area
+    position: [0, 0]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    lua: res/scripts/menu_area.lua
+    children:
+      - name: instantiator
+        position: [0, 0]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: -20
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: false
+        visible: true
+        lua: res/scripts/instantiator.lua
+        components:
+          CollisionBody:
+            restitution: 0.5
+            friction: 0.100000001
+            density: 1
+            sensor: false
+            fixed_rotation: true
+            collision_layer: 65535
+            collision_mask: 65535
+            body_type: 0
+      - name: credits
+        position: [0, 0]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 4
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        children:
+          - name: label
+            position: [481, 448]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              LabelRect:
+                rect_size: [165, 16]
+                starts_on_viewport: false
+                ignore_mouse: false
+                centered: false
+                offset: [0, 0]
+                anchored_borders:
+                  - 0
+                  - 0
+                  - 0
+                  - 0
+                text: made by @rilpires
+                line_gap: 2
+                align_flags: "\x12"
+                editable: true
+                enter_is_new_line: false
+                font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+            children:
+              - name: rect
+                position: [12, -6]
+                scale: [1, 1]
+                rotation_degrees: 0
+                z: -1
+                relative_z: true
+                modulate: [255, 255, 255, 255]
+                self_modulate: [255, 255, 255, 255]
+                inherits_transform: true
+                visible: true
+                components:
+                  PatchRect:
+                    rect_size: [143, 34]
+                    starts_on_viewport: false
+                    ignore_mouse: false
+                    centered: false
+                    offset: [0, 0]
+                    anchored_borders:
+                      - 0
+                      - 0
+                      - 0
+                      - 0
+                    texture: res/chess.png
+                    margins:
+                      - 5
+                      - 5
+                      - 2
+                      - 2
+                    draw_center: true
+                    region: [256, 352, 288, 384]
+      - name: menu
+        position: [16, 40]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          PatchRect:
+            rect_size: [131, 82]
+            starts_on_viewport: false
+            ignore_mouse: false
+            centered: false
+            offset: [0, 0]
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            texture: res/chess.png
+            margins:
+              - 5
+              - 5
+              - 5
+              - 5
+            draw_center: true
+            region: [256, 352, 288, 384]
+        children:
+          - name: ia
+            position: [25, 11]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              LabelRect:
+                rect_size: [106, 24]
+                starts_on_viewport: false
+                ignore_mouse: false
+                centered: false
+                offset: [0, 0]
+                anchored_borders:
+                  - 1
+                  - 2
+                  - 8
+                  - 8
+                text: VS. IA
+                line_gap: 2
+                align_flags: "\t"
+                editable: true
+                enter_is_new_line: false
+                font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+            children:
+              - name: cursor
+                position: [-34, -4]
+                scale: [1, 1]
+                rotation_degrees: 0
+                z: 0
+                relative_z: true
+                modulate: [255, 255, 255, 255]
+                self_modulate: [255, 255, 255, 255]
+                inherits_transform: true
+                visible: true
+                lua: res/scripts/cursor.lua
+                components:
+                  Sprite:
+                    texture: res/chess.png
+                    h_frames: 20
+                    v_frames: 15
+                    frame_index: 109
+                    centralized: false
+                    region: [0, 0, 640, 480]
+              - name: ia_menu
+                position: [111, -10]
+                scale: [1, 1]
+                rotation_degrees: 0
+                z: 0
+                relative_z: true
+                modulate: [255, 255, 255, 255]
+                self_modulate: [255, 255, 255, 255]
+                inherits_transform: true
+                visible: true
+                components:
+                  PatchRect:
+                    rect_size: [162, 159]
+                    starts_on_viewport: false
+                    ignore_mouse: true
+                    centered: false
+                    offset: [0, 0]
+                    anchored_borders:
+                      - 0
+                      - 0
+                      - 0
+                      - 0
+                    texture: res/chess.png
+                    margins:
+                      - 5
+                      - 5
+                      - 5
+                      - 5
+                    draw_center: true
+                    region: [256, 352, 288, 384]
+                children:
+                  - name: back
+                    position: [25, 11]
+                    scale: [1, 1]
+                    rotation_degrees: 0
+                    z: 0
+                    relative_z: true
+                    modulate: [255, 255, 255, 255]
+                    self_modulate: [255, 255, 255, 255]
+                    inherits_transform: true
+                    visible: true
+                    components:
+                      LabelRect:
+                        rect_size: [137, 24]
+                        starts_on_viewport: false
+                        ignore_mouse: false
+                        centered: false
+                        offset: [0, 0]
+                        anchored_borders:
+                          - 1
+                          - 2
+                          - 8
+                          - 8
+                        text: Back
+                        line_gap: 2
+                        align_flags: "\t"
+                        editable: true
+                        enter_is_new_line: false
+                        font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+                  - name: harder
+                    position: [25, 46]
+                    scale: [1, 1]
+                    rotation_degrees: 0
+                    z: 0
+                    relative_z: true
+                    modulate: [255, 255, 255, 255]
+                    self_modulate: [255, 255, 255, 255]
+                    inherits_transform: true
+                    visible: true
+                    components:
+                      LabelRect:
+                        rect_size: [137, 24]
+                        starts_on_viewport: false
+                        ignore_mouse: false
+                        centered: false
+                        offset: [0, 0]
+                        anchored_borders:
+                          - 1
+                          - 2
+                          - 8
+                          - 8
+                        text: Up
+                        line_gap: 2
+                        align_flags: "\t"
+                        editable: true
+                        enter_is_new_line: false
+                        font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+                  - name: easier
+                    position: [25, 88]
+                    scale: [1, 1]
+                    rotation_degrees: 0
+                    z: 0
+                    relative_z: true
+                    modulate: [255, 255, 255, 255]
+                    self_modulate: [255, 255, 255, 255]
+                    inherits_transform: true
+                    visible: true
+                    components:
+                      LabelRect:
+                        rect_size: [137, 24]
+                        starts_on_viewport: false
+                        ignore_mouse: false
+                        centered: false
+                        offset: [0, 0]
+                        anchored_borders:
+                          - 1
+                          - 2
+                          - 8
+                          - 8
+                        text: Down
+                        line_gap: 2
+                        align_flags: "\t"
+                        editable: true
+                        enter_is_new_line: false
+                        font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+                  - name: Start
+                    position: [25, 126]
+                    scale: [1, 1]
+                    rotation_degrees: 0
+                    z: 0
+                    relative_z: true
+                    modulate: [255, 255, 255, 255]
+                    self_modulate: [255, 255, 255, 255]
+                    inherits_transform: true
+                    visible: true
+                    components:
+                      LabelRect:
+                        rect_size: [137, 24]
+                        starts_on_viewport: false
+                        ignore_mouse: false
+                        centered: false
+                        offset: [0, 0]
+                        anchored_borders:
+                          - 1
+                          - 2
+                          - 8
+                          - 8
+                        text: Start
+                        line_gap: 2
+                        align_flags: "\t"
+                        editable: true
+                        enter_is_new_line: false
+                        font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+                    children:
+                      - name: level
+                        position: [20, -58]
+                        scale: [1, 1]
+                        rotation_degrees: 0
+                        z: 0
+                        relative_z: true
+                        modulate: [255, 255, 255, 255]
+                        self_modulate: [255, 255, 255, 255]
+                        inherits_transform: true
+                        visible: true
+                        components:
+                          LabelRect:
+                            rect_size: [137, 24]
+                            starts_on_viewport: false
+                            ignore_mouse: true
+                            centered: false
+                            offset: [0, 0]
+                            anchored_borders:
+                              - 1
+                              - 2
+                              - 8
+                              - 8
+                            text: "Level: 12 / 20"
+                            line_gap: 2
+                            align_flags: "\t"
+                            editable: false
+                            enter_is_new_line: false
+                            font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+          - name: online
+            position: [25, 31]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [86, 86, 86, 255]
+            self_modulate: [255, 254, 254, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              LabelRect:
+                rect_size: [106, 24]
+                starts_on_viewport: false
+                ignore_mouse: false
+                centered: false
+                offset: [0, 0]
+                anchored_borders:
+                  - 1
+                  - 2
+                  - 8
+                  - 8
+                text: VS. Online
+                line_gap: 2
+                align_flags: "\t"
+                editable: true
+                enter_is_new_line: false
+                font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+          - name: exit
+            position: [25, 51]
+            scale: [1, 1]
+            rotation_degrees: 0
+            z: 0
+            relative_z: true
+            modulate: [255, 255, 255, 255]
+            self_modulate: [255, 255, 255, 255]
+            inherits_transform: true
+            visible: true
+            components:
+              LabelRect:
+                rect_size: [106, 24]
+                starts_on_viewport: false
+                ignore_mouse: false
+                centered: false
+                offset: [0, 0]
+                anchored_borders:
+                  - 1
+                  - 2
+                  - 8
+                  - 8
+                text: Exit
+                line_gap: 2
+                align_flags: "\t"
+                editable: true
+                enter_is_new_line: false
+                font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+  - name: upbar
+    position: [0, 0]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: -10
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      PatchRect:
+        rect_size: [639, 32]
+        starts_on_viewport: false
+        ignore_mouse: true
+        centered: false
+        offset: [0, 0]
+        anchored_borders:
+          - 0
+          - 0
+          - 0
+          - 0
+        texture: res/chess.png
+        margins:
+          - 4
+          - 4
+          - 4
+          - 4
+        draw_center: true
+        region: [256, 352, 288, 384]
+    path: res/upbar.node

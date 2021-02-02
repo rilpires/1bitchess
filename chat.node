@@ -1,0 +1,210 @@
+name: chat
+position: [0, 0]
+scale: [1, 1]
+rotation_degrees: 0
+z: -10
+relative_z: true
+modulate: [254, 255, 254, 255]
+self_modulate: [255, 255, 255, 255]
+inherits_transform: true
+visible: true
+lua: res/scripts/chat.lua
+components:
+  PatchRect:
+    rect_size: [298, 437]
+    starts_on_viewport: false
+    ignore_mouse: true
+    centered: false
+    offset: [0, 0]
+    anchored_borders:
+      - 0
+      - 0
+      - 0
+      - 0
+    texture: res/chess.png
+    margins:
+      - 4
+      - 4
+      - 4
+      - 4
+    draw_center: true
+    region: [256, 352, 288, 384]
+children:
+  - name: send_button
+    position: [228, 389]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    lua: res/scripts/button.lua
+    components:
+      PatchRect:
+        rect_size: [63, 30]
+        starts_on_viewport: false
+        ignore_mouse: false
+        centered: false
+        offset: [0, 0]
+        anchored_borders:
+          - 2
+          - 2
+          - 8
+          - 8
+        texture: res/chess.png
+        margins:
+          - 5
+          - 5
+          - 5
+          - 5
+        draw_center: false
+        region: [256, 352, 288, 384]
+    children:
+      - name: label
+        position: [0, 0]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          LabelRect:
+            rect_size: [63, 24]
+            starts_on_viewport: false
+            ignore_mouse: true
+            centered: false
+            offset: [0, 0]
+            anchored_borders:
+              - 1
+              - 2
+              - 4
+              - 8
+            text: Send
+            line_gap: 2
+            align_flags: "\x12"
+            editable: true
+            enter_is_new_line: false
+            font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+  - name: main_area
+    position: [4, 4]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      PatchRect:
+        rect_size: [289, 366]
+        starts_on_viewport: false
+        ignore_mouse: true
+        centered: false
+        offset: [0, 0]
+        anchored_borders:
+          - 1
+          - 2
+          - 4
+          - 8
+        texture: res/chess.png
+        margins:
+          - 2
+          - 2
+          - 2
+          - 2
+        draw_center: false
+        region: [256, 352, 288, 384]
+    children:
+      - name: label
+        position: [5, 5]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          LabelRect:
+            rect_size: [205, 316]
+            starts_on_viewport: false
+            ignore_mouse: true
+            centered: false
+            offset: [0, 0]
+            anchored_borders:
+              - 0
+              - 0
+              - 0
+              - 0
+            text: "asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd asd asda sd asd asd "
+            line_gap: 0
+            align_flags: "\t"
+            editable: false
+            enter_is_new_line: false
+            font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf
+  - name: input_area
+    position: [5, 377]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      PatchRect:
+        rect_size: [221, 55]
+        starts_on_viewport: false
+        ignore_mouse: false
+        centered: false
+        offset: [0, 0]
+        anchored_borders:
+          - 1
+          - 3
+          - 8
+          - 8
+        texture: res/chess.png
+        margins:
+          - 2
+          - 2
+          - 2
+          - 2
+        draw_center: false
+        region: [256, 352, 288, 384]
+    children:
+      - name: label
+        position: [5, 5]
+        scale: [1, 1]
+        rotation_degrees: 0
+        z: 0
+        relative_z: true
+        modulate: [255, 255, 255, 255]
+        self_modulate: [255, 255, 255, 255]
+        inherits_transform: true
+        visible: true
+        components:
+          LabelRect:
+            rect_size: [211, 55]
+            starts_on_viewport: false
+            ignore_mouse: false
+            centered: false
+            offset: [0, 0]
+            anchored_borders:
+              - 1
+              - 2
+              - 4
+              - 8
+            text: ""
+            line_gap: 2
+            align_flags: "\t"
+            editable: true
+            enter_is_new_line: false
+            font: res/fonts/AvenuePixel/TTF/AvenuePixel-Regular.ttf

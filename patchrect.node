@@ -1,0 +1,30 @@
+name: menu
+position: [16, 40]
+scale: [1, 1]
+rotation_degrees: 0
+z: 0
+relative_z: true
+modulate: [255, 255, 255, 255]
+self_modulate: [255, 255, 255, 255]
+inherits_transform: true
+visible: true
+components:
+  PatchRect:
+    rect_size: [131, 100]
+    starts_on_viewport: false
+    ignore_mouse: false
+    centered: false
+    offset: [0, 0]
+    anchored_borders:
+      - 0
+      - 0
+      - 0
+      - 0
+    texture: res/chess.png
+    margins:
+      - 5
+      - 5
+      - 5
+      - 5
+    draw_center: false
+    region: [256, 352, 288, 384]

@@ -1,0 +1,60 @@
+name: send_button
+position: [0, 0]
+scale: [1, 1]
+rotation_degrees: 0
+z: 0
+relative_z: true
+modulate: [255, 255, 255, 255]
+self_modulate: [255, 255, 255, 255]
+inherits_transform: true
+visible: true
+lua: res/scripts/button.lua
+components:
+  PatchRect:
+    rect_size: [63, 34]
+    starts_on_viewport: false
+    ignore_mouse: false
+    centered: false
+    offset: [0, 0]
+    anchored_borders:
+      - 0
+      - 0
+      - 0
+      - 0
+    texture: res/chess.png
+    margins:
+      - 5
+      - 5
+      - 5
+      - 5
+    draw_center: false
+    region: [256, 352, 288, 384]
+children:
+  - name: label
+    position: [0, 0]
+    scale: [1, 1]
+    rotation_degrees: 0
+    z: 0
+    relative_z: true
+    modulate: [255, 255, 255, 255]
+    self_modulate: [255, 255, 255, 255]
+    inherits_transform: true
+    visible: true
+    components:
+      LabelRect:
+        rect_size: [63, 34]
+        starts_on_viewport: false
+        ignore_mouse: true
+        centered: false
+        offset: [0, 0]
+        anchored_borders:
+          - 1
+          - 2
+          - 4
+          - 8
+        text: Send
+        line_gap: 2
+        align_flags: "\x12"
+        editable: false
+        enter_is_new_line: false
+        font: res/fonts/Mono10_v0.95/Mono10 Regular.ttf
