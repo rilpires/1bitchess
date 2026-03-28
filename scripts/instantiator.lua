@@ -20,6 +20,9 @@ function _input(ev)
                 207,208
             }
             spawn:get_sprite():set_frame_index( available_frame_indexes[ math.random( 1 , table.getn(available_frame_indexes )) ] )
+            spawn._collision_start = function(this,other)
+                AUDIOPLAYER:play_sfx("rollover2")
+            end
             ev:solve()
         end
     end

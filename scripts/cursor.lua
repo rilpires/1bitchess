@@ -2,19 +2,20 @@
 index = 1
 max_index = 1
 master = false
+sfx_rollover = "rollover1"
 
 function _entered_tree()
     
     this.parents = this:get_parent():get_parent():get_children()
 
+    AUDIOPLAYER:play_sfx(this.sfx_rollover)
+    this.max_index = table.getn(this.parents)
+
     for index,parent in this.parents do
         parent.cursor = this
 
-        -- Finding index & max_index
-        if( this:get_parent() == parent ) then
-            this.index = index;
-            this.max_index = table.getn(this.parents)
-        end
+        -- Finding index
+        if( this:get_parent() == parent ) then this.index = index end
 
         -- Setting mouse callbacks for parents
         parent._entered_mouse = function()
@@ -36,15 +37,15 @@ end
 
 
 function _frame_start(delta)
-    local s = math.sin( Engine.get_uptime() * 1000 )
+    local s = math.sin( Engine.get_uptime() * 20 )
     this:set_position( Vector2(-36 , -4 ) + Vector2(2,0)*s )
-    for index,parent in this.parents do
-        if parent == this:get_parent() then
-            parent:set_self_modulate(Color(1,1,1,1))
-        else
-            parent:set_self_modulate(Color(1,1,1,0.5))
-        end
-    end
+    -- for index,parent in this.parents do
+    --     if parent == this:get_parent() then
+    --         parent:set_self_modulate(Color(1,1,1,1))
+    --     else
+    --         parent:set_self_modulate(Color(1,1,1,0.51))
+    --     end
+    -- end
 end
 
 function _input(ev)

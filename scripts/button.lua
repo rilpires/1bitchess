@@ -19,6 +19,7 @@ end
 
 function set_pressed( this , new_val )
     if( not this.pressed and new_val and this.on_press ) then
+        AUDIOPLAYER:play_sfx("rollover4")
         this:on_press()
     end
     this.pressed = new_val

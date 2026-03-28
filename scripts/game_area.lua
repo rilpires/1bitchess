@@ -7,23 +7,27 @@ current_color_to_play = false
 frame_count = 0
 skill_level = 1
 game_finished = false
-
+player_left_time_sec = 111
+opponent_left_time_sec = 1
+time_control = true
+last_engine_move = ""
 table_units = { white={
                     pawn = 8,
-                    knight = 8,
-                    bishop = 8,
-                    rook = 8,
-                    queen = 8,
-                    king = 8,
+                    knight = 2,
+                    bishop = 2,
+                    rook = 2,
+                    queen = 1,
+                    king = 1,
                 },
                 black={
                     pawn = 8,
-                    knight = 8,
-                    bishop = 8,
-                    rook = 8,
-                    queen = 8,
-                    king = 8,
+                    knight = 2,
+                    bishop = 2,
+                    rook = 2,
+                    queen = 1,
+                    king = 1,
                 }}
+
 
 
 function _entered_tree()
@@ -31,6 +35,16 @@ function _entered_tree()
     this.chess = this:get_chess()
     this.chess:new_game( this.skill_level )
     this.chess_table = this:find_node("chess_table")
+    this.player_timer_node = this:find_node("player_timer")
+    this.opponent_timer_node = this:find_node("opponent_timer")
+
+    if( this.player_color == "black" ) then
+        this.opponent_color = "white"
+        this.think_time  = math.random( 50 , 500 )
+        this.chess:start_thinking( this.think_time )
+        this.next_finish_thinking = Engine.get_uptime() + 0.1 + (this.think_time)/1000
+    end
+
 end
 
 function _setup_from_state( this ) 
@@ -72,8 +86,10 @@ function _setup_from_state( this )
 
 
         for k,child in this.chess_table:get_children() do
-            child:get_out()
-            child:queue_free()
+            if( child:get_name() == "piece" ) then
+                child:get_out()
+                child:queue_free()
+            end
         end
 
         for index,char in this.pieces_table do
@@ -81,6 +97,11 @@ function _setup_from_state( this )
             new_piece.master = this
             new_piece:setup(index,char)
             this.chess_table:add_child(new_piece)
+        end
+
+        if( this.chess:get_last_engine_move() ~= this.last_engine_move ) then
+            this.last_engine_move = this.chess:get_last_engine_move()
+            this:make_dusts( this.last_engine_move )
         end
 
     end
@@ -95,54 +116,83 @@ function try_move(this,move)
             this.think_time  = math.random( 500 , 2500 )
             this.chess:start_thinking( this.think_time )
             this.next_finish_thinking = Engine.get_uptime() + 0.5 + (this.think_time)/1000
+            this:make_dusts( move )
         else
             local invalid_reason = this.chess:get_invalid_reason()
+            local msg = ""
             if invalid_reason == ChessInvalidReason.INVALID_FEN_STRING then
-                CHAT:chat_log("Internal error (INVALID_FEN_STRING)")
+                msg = ("Internal error (INVALID_FEN_STRING)")
             elseif invalid_reason == ChessInvalidReason.NOT_PLAYER_TURN then
-                CHAT:chat_log("You can't move other's player pieces!")
+                msg = ("You can't move other's player pieces!")
             elseif invalid_reason == ChessInvalidReason.NO_UNIT then
-                CHAT:chat_log("Internal error (NO_UNIT)")
+                msg = ("Internal error (NO_UNIT)")
             -- elseif invalid_reason == ChessInvalidReason.SAME_PLACE then
-            --     CHAT:chat_log("Internal error (INVALID_FEN_STRING)")
+            --     msg = ("Internal error (INVALID_FEN_STRING)")
             elseif invalid_reason == ChessInvalidReason.CAPTURING_SAME_COLOR then
-                CHAT:chat_log("Are you trying to capture your own unit?")
+                msg = ("Are you trying to capture your own unit?")
             elseif invalid_reason == ChessInvalidReason.INVALID_UNIT_MOVE then
-                CHAT:chat_log("This unit can't move like this...")
+                msg = ("This unit can't move like this...")
             elseif invalid_reason == ChessInvalidReason.KING_IN_CHECK then
-                CHAT:chat_log("Your king will be in check!")
+                msg = ("Your king will be in check!")
             end
+            
+            if msg ~= "" then
+                local dialog_node = NodeTemplateResource.instantiate_node(load("res/dialog.node"))
+                dialog_node.seconds_by_letter = 0.02;
+                dialog_node.enter_centered = true
+                dialog_node.texts = {msg}
+                dialog_node.vanish_clicking_outside = true
+                this:add_child(dialog_node)
+            end
+
         end
     end
 end
 
 function _frame_start(delta)
-    this:_setup_from_state()
     
     if this.game_finished == false then
+        this:_setup_from_state()
+
         local winner = this.chess:get_current_winner()
-        local draw_reason = this.chess:is_draw()
+        local is_draw = this.chess:is_draw()
+        local time_finished = false
+        if( winner == "" and this.time_control ~= "infinite") then
+            if( this.opponent_left_time_sec <= 0 ) then winner = this.player_color end
+            if( this.player_left_time_sec <= 0 ) then winner = this.opponent_color end
+            time_finished = true
+        end
+
         if( winner ~= "" ) then
             this.game_finished = true
             local dialog_node = NodeTemplateResource.instantiate_node( load("res/dialog.node") )
             local text = ""
-            if( winner == player_color ) then
-                text = string.format( "Nice! You won! A.I. Level was %d/20.", this.skill_level )
+            if( winner == this.player_color ) then
+                if(time_finished) then
+                    text = string.format( "Nice! You won by time control! A.I. Level was %d/20.", this.skill_level )
+                else
+                    text = string.format( "Nice! You won by checkmate! A.I. Level was %d/20.", this.skill_level )
+                end
                 CHAT:chat_log("Checkmate!")
             else 
-                text = string.format( "Oops! You lose... A.I. Level was %d/20.", this.skill_level )
+                if(time_finished) then
+                    text = string.format( "Oops! You lose by time control... A.I. Level was %d/20.", this.skill_level )
+                else
+                    text = string.format( "Oops! You lose by checkmate... A.I. Level was %d/20.", this.skill_level )
+                end
                 CHAT:chat_log("Checkmate!")
             end
             
             dialog_node.texts = { text }
             dialog_node.enter_centered = true
             dialog_node.options = {"Start menu","Restart","Continue"}
+            dialog_node.master = this
             dialog_node:get_patch_rect():set_rect_size( dialog_node:get_patch_rect():get_rect_size() * Vector2(1.5,1) )
             dialog_node["Start menu"] = function(node) 
                 ROOT:START_SCREEN()
             end
             dialog_node["Restart"] = function(node) 
-                ROOT:LOAD_AI_GAME(this.skill_level , this.player_color) 
+                ROOT:LOAD_AI_GAME(node.master.skill_level , node.master.player_color, node.master.time_control)
             end
             dialog_node["Continue"] = function(node) 
                 node:queue_free() 
@@ -152,7 +202,8 @@ function _frame_start(delta)
             -- Nullifying pieces inputs
             for index,piece in this.chess_table:get_children() do piece._input = nil end
         
-        elseif ( draw_reason ) then
+        elseif ( is_draw ) then
+            local draw_reason = this.chess:get_draw_reason()
             this.game_finished = true
             local dialog_node = NodeTemplateResource.instantiate_node( load("res/dialog.node") )
             local text = ""
@@ -170,30 +221,56 @@ function _frame_start(delta)
             
             -- Nullifying pieces inputs
             for index,piece in this.chess_table:get_children() do piece._input = nil end
+        else -- Game is running on
+            
+            if this.time_control == "infinite" then
+                this.player_left_time_sec = 5999
+                this.opponent_left_time_sec = 5999
+            else
+                if( this.current_color_to_play == this.player_color ) then
+                    this.player_left_time_sec = this.player_left_time_sec - delta
+                else
+                    this.opponent_left_time_sec = this.opponent_left_time_sec - delta
+                end
+            end
 
+            this.player_timer_node:set_seconds(   this.player_left_time_sec )
+            this.opponent_timer_node:set_seconds( this.opponent_left_time_sec )
         end
     end
 
     if( Engine.get_uptime() > this.next_finish_thinking ) then
         if( this.chess:finish_thinking() ) then
             this.next_finish_thinking = 200000000
-        else
-            print("Internal error")
+        -- else print("Internal error")
         end
     end
 
 
-    return
-
-    -- if( this.table_state ) then
-    --     this.table_state:pass_time( delta )
-    --     if (this.player_color == CHESS.COLOR.WHITE) then
-    --         this:find_node("player_timer"):set_seconds(   this.table_state.white_time )
-    --         this:find_node("opponent_timer"):set_seconds( this.table_state.black_time )
-    --     elseif (this.player_color == CHESS.COLOR.BLACK) then 
-    --         this:find_node("player_timer"):set_seconds(   this.table_state.black_time )
-    --         this:find_node("opponent_timer"):set_seconds( this.table_state.white_time )
-    --     end
-    -- end
 end
 
+function make_dusts( this, algebric_move )
+    AUDIOPLAYER:play_sfx("switch22")
+    local base_angle = math.random(0,360)
+    local x_char = string.sub( algebric_move , 3 , 3 )
+    local y = 8 - string.sub( algebric_move , 4 , 4 )
+    local t = {
+        a = 0,
+        b = 1,
+        c = 2,
+        d = 3,
+        e = 4,
+        f = 5,
+        g = 6,
+        h = 7 }
+    local x = t[x_char]
+    local base_position = Vector2(16,16) + Vector2(32,32)*Vector2(x,y)
+    for i=1,4 do
+        local dust_node = SceneNode.new()
+        dust_node:set_position( base_position )
+        dust_node:set_script( load("res/scripts/dust.lua") )
+        dust_node.distance = math.random(18,22)     
+        dust_node.angle = base_angle + i * 90 + math.random( -10 , 10 )
+        this.chess_table:add_child( dust_node )
+    end
+end

@@ -1,12 +1,13 @@
 
 texts = {
-    "Oi chapa","Tudo bem?","Que bom.... as vzs vc me pergunta, pq q eh q eu sou tao calado"
+    "Oi chapa","Tudo bem?"
 }
 current_text = 1;
 lifetime = 0
-seconds_by_letter = 0.05;
+seconds_by_letter = 0.025;
 enter_centered = false
 options = false
+vanish_clicking_outside = false
 
 function _entered_tree()
     this.label_rect = this:get_node("text"):get_label_rect();
@@ -14,7 +15,7 @@ function _entered_tree()
     local b = this:get_node("button")
     
     if( this.enter_centered ) then
-        this:set_position( Engine.get_viewport_size()*0.5 - this:get_patch_rect():get_rect_size()*0.5 )
+        this:set_global_position( Engine.get_viewport_size()*0.5 - this:get_patch_rect():get_rect_size()*0.5 )
     end
 
     if this.options then
@@ -84,10 +85,17 @@ function _exiting_mouse()
 end
 
 function _input(ev)
-    if( ev:get_type() == InputEventType.MOUSE_BUTTON and ev:is_pressed() and not ev:is_echo() and ev:get_button()==0 ) then
-        if this.hovered then
-            this.lifetime = 9999
-            ev:solve()  
+    if( ev:get_type() == InputEventType.MOUSE_BUTTON ) then
+        if(ev:is_pressed() and not ev:is_echo() and ev:get_button()==0) then
+            if this.hovered then
+                this.lifetime = 9999
+                ev:solve()  
+                return
+            end
+        end
+
+        if( not this.hovered and this.vanish_clicking_outside ) then
+            this:queue_free()
         end
     end
 end
